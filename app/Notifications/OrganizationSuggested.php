@@ -37,7 +37,17 @@ class OrganizationSuggested extends Notification
                 $block->field("*Suggester Email:*\n{$this->suggested->suggester_email}")->markdown();
                 $block->field("*Sites:*\n{$sites}")->markdown();
                 $block->field("*Technologies:*\n{$technologies}")->markdown();
+                $block->field("*Relationship:*\n" . ($this->suggested->suggester_relationship?->label() ?? '—'))->markdown();
             });
+
+        $traction = str($this->suggested->traction ?: '—')->limit(2500);
+        $pressLinks = $this->suggested->press_links ? implode("\n", $this->suggested->press_links) : '—';
+
+        $message->sectionBlock(function (SectionBlock $block) use ($traction) {
+            $block->text("*Claimed traction:*\n{$traction}")->markdown();
+        })->sectionBlock(function (SectionBlock $block) use ($pressLinks) {
+            $block->text("*Press / proof:*\n" . str($pressLinks)->limit(2500))->markdown();
+        });
 
         $evaluation = $this->suggested->ai_evaluation;
 
@@ -58,6 +68,7 @@ class OrganizationSuggested extends Notification
                 ->sectionBlock(function (SectionBlock $block) use ($evaluation, $score, $emoji, $flags) {
                     $block->text("{$emoji} *AI Evaluation: {$score}/10* — {$evaluation['classification']}")->markdown();
                     $block->field("*What it does:*\n{$evaluation['what_it_does']}")->markdown();
+                    $block->field("*Evidence strength:*\n" . ($evaluation['evidence_strength'] ?? '—'))->markdown();
                     $block->field("*Rationale:*\n{$evaluation['rationale']}")->markdown();
                     $block->field("*Flags:*\n{$flags}")->markdown();
                 });

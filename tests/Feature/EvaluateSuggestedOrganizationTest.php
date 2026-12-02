@@ -3,6 +3,7 @@
 use App\Jobs\EvaluateSuggestedOrganization;
 use App\Models\SuggestedOrganization;
 use App\Notifications\OrganizationSuggested;
+use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Notification;
 
@@ -72,4 +73,30 @@ it('does not re-reject an already-actioned suggestion even if flagged spam', fun
 
     expect($suggested->refresh()->rejected_at)->toBeNull();
     expect($suggested->approved_at)->not->toBeNull();
+});
+
+it('sends traction, press links, and relationship to the AI', function () {
+    Notification::fake();
+    fakeAnthropic(baseEvaluation(['score' => 6]));
+
+    $suggested = SuggestedOrganization::factory()->create([
+        'ai_evaluation' => null,
+        'traction' => 'Roughly $80k MRR and 40k monthly active users.',
+        'press_links' => ['https://techcrunch.com/funding-round'],
+        'suggester_relationship' => 'founder',
+    ]);
+
+    (new EvaluateSuggestedOrganization($suggested))->handle();
+
+    Http::assertSent(function (Request $request) {
+        if (! str_contains($request->url(), 'api.anthropic.com')) {
+            return false;
+        }
+
+        $message = $request['messages'][0]['content'];
+
+        return str_contains($message, 'Roughly $80k MRR and 40k monthly active users.')
+            && str_contains($message, 'https://techcrunch.com/funding-round')
+            && str_contains($message, 'I founded or own it');
+    });
 });

@@ -152,6 +152,55 @@
                     </div>
 
                     <div class="mb-6">
+                        <label for="traction" class="mb-1 block">Why is this a big deal? *</label>
+
+                        <p id="traction-help" class="mb-2 text-sm text-gray-600">
+                            A polished site isn't enough on its own anymore. Tell us what shows real scale: number of
+                            users or customers, revenue or MRR range, funding raised, team size, well-known customers,
+                            years in business. Ballpark numbers are fine.
+                            <strong>This field is never shown publicly.</strong>
+                        </p>
+
+                        <div class="group relative">
+                            <img
+                                aria-hidden="true"
+                                src="/images/lock.svg"
+                                alt="Lock"
+                                class="absolute right-3 top-3 z-50"
+                            />
+
+                            <textarea
+                                class="ring-offset-background mt-2 h-40 w-full max-w-3xl rounded-xl border border-gray-300 bg-black/4 backdrop-blur-lg placeholder:text-gray-500 focus:outline-none focus:ring-1 focus:ring-zinc-800"
+                                name="traction"
+                                id="traction"
+                                aria-describedby="traction-help"
+                                placeholder="e.g. ~40k monthly active users, roughly $80k MRR, raised a $5M seed in 2024, customers include..."
+                                required
+                            >
+{{ old('traction') }}</textarea
+                            >
+                            <x-input-error :messages="$errors->get('traction')" class="mt-2" />
+                        </div>
+                    </div>
+
+                    <div class="mb-6">
+                        <label for="press_links" class="mb-1 block">
+                            Any press coverage, funding announcements, or other public proof? (new line for each URL)
+                        </label>
+
+                        <textarea
+                            class="ring-offset-background my-2 h-32 w-128 max-w-full rounded-xl border border-gray-300 bg-black/4 backdrop-blur-lg placeholder:text-gray-500 focus:outline-none focus:ring-1 focus:ring-zinc-800"
+                            id="press_links"
+                            name="press_links"
+                            autocorrect="off"
+                            autocapitalize="none"
+                            placeholder="https://techcrunch.com/..."
+                        >
+{{ old('press_links') }}</textarea
+                        >
+                    </div>
+
+                    <div class="mb-6">
                         <label id="technologies-heading" class="mb-1 block">What technologies are they using?</label>
 
                         <div
@@ -223,6 +272,30 @@
                             />
                             <x-input-error :messages="$errors->get('suggester_email')" class="mt-2" />
                         </div>
+
+                        <div class="mb-6">
+                            <label for="suggester_relationship" class="mb-1 block text-base">
+                                What's your connection to this organization? *
+                            </label>
+
+                            <select
+                                class="ring-offset-background my-2 w-96 max-w-full rounded-xl border border-gray-300 bg-black/4 backdrop-blur-lg focus:outline-none focus:ring-1 focus:ring-zinc-800"
+                                name="suggester_relationship"
+                                id="suggester_relationship"
+                                required
+                            >
+                                <option value="" disabled @selected(! old('suggester_relationship'))>Choose one</option>
+                                @foreach ($relationships as $relationship)
+                                    <option
+                                        value="{{ $relationship->value }}"
+                                        @selected(old('suggester_relationship') === $relationship->value)
+                                    >
+                                        {{ $relationship->label() }}
+                                    </option>
+                                @endforeach
+                            </select>
+                            <x-input-error :messages="$errors->get('suggester_relationship')" class="mt-2" />
+                        </div>
                     </div>
 
                     <input
@@ -258,6 +331,10 @@
                     </li>
                     <li class="p-3">
                         Marketing sites for individual developers or agencies aren't allowed as sites examples
+                    </li>
+                    <li class="p-3">
+                        It needs real traction. A great-looking site with no users, customers, or press won't make
+                        the cut, so tell us about the scale
                     </li>
                 </ul>
             </div>

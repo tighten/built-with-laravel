@@ -98,6 +98,18 @@ class ReviewSuggestions extends Command
         }
 
         $this->line("Suggested by: {$suggestion->suggester_name} ({$suggestion->suggester_email})");
+
+        if ($suggestion->suggester_relationship) {
+            $this->line('Relationship: ' . $suggestion->suggester_relationship->label());
+        }
+
+        if ($suggestion->traction) {
+            $this->line("Claimed traction: {$suggestion->traction}");
+        }
+
+        if ($suggestion->press_links) {
+            $this->line('Press: ' . implode(', ', $suggestion->press_links));
+        }
     }
 
     private function displayEvaluation(array $eval): void
@@ -116,6 +128,7 @@ class ReviewSuggestions extends Command
         $this->line('What it does: ' . ($eval['what_it_does'] ?? '—'));
         $this->line('Target audience: ' . ($eval['target_audience'] ?? '—'));
         $this->line('Scale signals: ' . ($eval['scale_signals'] ?? '—'));
+        $this->line('Evidence strength: ' . ($eval['evidence_strength'] ?? '—'));
         $this->line('Rationale: ' . ($eval['rationale'] ?? '—'));
 
         if (! empty($eval['flags'])) {

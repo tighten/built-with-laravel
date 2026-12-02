@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\SuggesterRelationship;
 use App\Jobs\EvaluateSuggestedOrganization;
 use App\Models\SuggestedOrganization;
 use Illuminate\Support\Facades\Bus;
@@ -14,8 +15,11 @@ it('saves a suggested organization', function () {
         'private_source' => 'They whispered it to me',
         'sites' => "http://one.com/\nhttp://two.com/",
         'technologies' => ['react', 'vue'],
+        'traction' => 'About 40k monthly active users and $80k MRR, raised a $5M seed in 2024.',
+        'press_links' => "https://techcrunch.com/one\nhttps://theverge.com/two",
         'suggester_name' => 'Phil',
         'suggester_email' => 'phil@ideas.com',
+        'suggester_relationship' => 'founder',
     ];
 
     $response = $this->post(route('suggestions.store'), $input);
@@ -27,6 +31,14 @@ it('saves a suggested organization', function () {
     foreach ($input as $name => $value) {
         if ($name === 'sites') {
             $value = ['http://one.com/', 'http://two.com/'];
+        }
+
+        if ($name === 'press_links') {
+            $value = ['https://techcrunch.com/one', 'https://theverge.com/two'];
+        }
+
+        if ($name === 'suggester_relationship') {
+            $value = SuggesterRelationship::Founder;
         }
 
         expect($so->$name)->toBe($value);
@@ -45,11 +57,29 @@ it('dispatches the evaluation job', function () {
         'private_source' => 'They whispered it to me',
         'sites' => "http://one.com/\nhttp://two.com/",
         'technologies' => ['react', 'vue'],
+        'traction' => 'About 40k monthly active users and $80k MRR, raised a $5M seed in 2024.',
+        'press_links' => "https://techcrunch.com/one\nhttps://theverge.com/two",
         'suggester_name' => 'Phil',
         'suggester_email' => 'phil@ideas.com',
+        'suggester_relationship' => 'founder',
     ];
 
     $this->post(route('suggestions.store'), $input);
 
     Bus::assertDispatched(EvaluateSuggestedOrganization::class);
+});
+
+it('requires traction details and a relationship', function () {
+    Bus::fake([EvaluateSuggestedOrganization::class]);
+
+    $this->post(route('suggestions.store'), [
+        'name' => 'My Best Organization',
+        'url' => 'https://mybest.com',
+        'traction' => 'Lots of users',
+        'suggester_name' => 'Phil',
+        'suggester_email' => 'phil@ideas.com',
+        'suggester_relationship' => 'best-friend',
+    ])->assertSessionHasErrors(['traction', 'suggester_relationship']);
+
+    expect(SuggestedOrganization::count())->toBe(0);
 });

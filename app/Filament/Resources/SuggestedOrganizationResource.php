@@ -4,6 +4,7 @@ namespace App\Filament\Resources;
 
 use App\Actions\ApproveSuggestedOrganization;
 use App\Actions\RejectSuggestedOrganization;
+use App\Enums\SuggesterRelationship;
 use App\Enums\SuggestionStatus;
 use App\Filament\Resources\SuggestedOrganizationResource\Pages\CreateSuggestedOrganization;
 use App\Filament\Resources\SuggestedOrganizationResource\Pages\EditSuggestedOrganization;
@@ -62,6 +63,21 @@ class SuggestedOrganizationResource extends Resource
                     ->options(
                         Technology::all()->pluck('name', 'slug')
                     ),
+                Textarea::make('traction')
+                    ->rows(5),
+                Textarea::make('press_links')
+                    ->afterStateHydrated(function (Textarea $component, string|array|null $state) {
+                        if (is_array($state)) {
+                            $state = implode("\n", $state);
+                        }
+                        $component->state($state);
+                    })->dehydrateStateUsing(function (?string $state) {
+                        return array_values(array_filter(explode("\n", $state ?? '')));
+                    }),
+                Select::make('suggester_relationship')
+                    ->options(
+                        collect(SuggesterRelationship::cases())->mapWithKeys(fn ($case) => [$case->value => $case->label()])
+                    ),
                 TextInput::make('suggester_name')
                     ->required()
                     ->maxLength(255),
@@ -94,6 +110,9 @@ class SuggestedOrganizationResource extends Resource
                             Placeholder::make('ai_scale_signals')
                                 ->label('Scale signals')
                                 ->content(fn (SuggestedOrganization $record) => $record->ai_evaluation['scale_signals'] ?? '—'),
+                            Placeholder::make('ai_evidence_strength')
+                                ->label('Evidence strength')
+                                ->content(fn (SuggestedOrganization $record) => $record->ai_evaluation['evidence_strength'] ?? '—'),
                             Placeholder::make('ai_rationale')
                                 ->label('Rationale')
                                 ->content(fn (SuggestedOrganization $record) => $record->ai_evaluation['rationale'] ?? '—'),

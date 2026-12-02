@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\SuggesterRelationship;
 use App\Enums\SuggestionStatus;
 use Illuminate\Database\Eloquent\Attributes\Guarded;
 use Illuminate\Database\Eloquent\Builder;
@@ -51,6 +52,8 @@ class SuggestedOrganization extends Model
         return [
             'sites' => 'array',
             'technologies' => 'array',
+            'press_links' => 'array',
+            'suggester_relationship' => SuggesterRelationship::class,
             'ai_evaluation' => 'array',
             'approved_at' => 'datetime',
             'rejected_at' => 'datetime',
