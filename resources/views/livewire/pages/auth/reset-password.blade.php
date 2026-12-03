@@ -1,4 +1,4 @@
-<?php
+@php
 
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Support\Facades\Hash;
@@ -58,9 +58,8 @@ $resetPassword = function () {
     Session::flash('status', __($status));
 
     $this->redirectRoute('login', navigate: true);
-};
-
-?>
+}
+@endphp
 
 <div>
     <form wire:submit="resetPassword">

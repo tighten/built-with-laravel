@@ -7,16 +7,16 @@ use App\Actions\RejectSuggestedOrganization;
 use App\Jobs\EvaluateSuggestedOrganization;
 use App\Models\SuggestedOrganization;
 use Exception;
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 
 use function Laravel\Prompts\select;
 
+#[Signature('suggestions:review')]
+#[Description('Review unreviewed suggested organizations one by one with AI evaluation')]
 class ReviewSuggestions extends Command
 {
-    protected $signature = 'suggestions:review';
-
-    protected $description = 'Review unreviewed suggested organizations one by one with AI evaluation';
-
     public function handle(): int
     {
         $remaining = SuggestedOrganization::unreviewed()->count();

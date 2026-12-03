@@ -1,4 +1,4 @@
-<?php
+@php
 
 use App\Models\User;
 use Illuminate\Auth\Events\Registered;
@@ -35,9 +35,8 @@ $register = function () {
     Auth::login($user);
 
     $this->redirect(route('dashboard', absolute: false), navigate: true);
-};
-
-?>
+}
+@endphp
 
 <div>
     <form wire:submit="register">

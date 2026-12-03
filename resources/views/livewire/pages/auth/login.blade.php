@@ -1,4 +1,4 @@
-<?php
+@php
 
 use App\Livewire\Forms\LoginForm;
 use Illuminate\Support\Facades\Session;
@@ -18,9 +18,8 @@ $login = function () {
     Session::regenerate();
 
     $this->redirectIntended(default: route('dashboard', absolute: false), navigate: true);
-};
-
-?>
+}
+@endphp
 
 <div>
     <!-- Session Status -->

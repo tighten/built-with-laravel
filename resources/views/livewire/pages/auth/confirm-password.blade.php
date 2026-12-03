@@ -1,4 +1,4 @@
-<?php
+@php
 
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
@@ -30,9 +30,8 @@ $confirmPassword = function () {
     session(['auth.password_confirmed_at' => time()]);
 
     $this->redirectIntended(default: route('dashboard', absolute: false), navigate: true);
-};
-
-?>
+}
+@endphp
 
 <div>
     <div class="mb-4 text-sm text-gray-600 dark:text-gray-400">

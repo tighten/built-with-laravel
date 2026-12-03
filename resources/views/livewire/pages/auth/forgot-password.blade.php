@@ -1,4 +1,4 @@
-<?php
+@php
 
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Facades\Session;
@@ -30,9 +30,8 @@ $sendPasswordResetLink = function () {
     $this->reset('email');
 
     Session::flash('status', __($status));
-};
-
-?>
+}
+@endphp
 
 <div>
     <div class="mb-4 text-sm text-gray-600">

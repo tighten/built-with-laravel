@@ -1,4 +1,4 @@
-<?php
+@php
 
 use App\Livewire\Actions\Logout;
 use Illuminate\Support\Facades\Auth;
@@ -24,9 +24,8 @@ $logout = function (Logout $logout) {
     $logout();
 
     $this->redirect('/', navigate: true);
-};
-
-?>
+}
+@endphp
 
 <div>
     <div class="mb-4 text-sm text-gray-600 dark:text-gray-400">

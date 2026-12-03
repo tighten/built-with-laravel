@@ -1,4 +1,4 @@
-<?php
+@php
 
 use App\Livewire\Actions\Logout;
 use Illuminate\Support\Facades\Auth;
@@ -16,9 +16,8 @@ $deleteUser = function (Logout $logout) {
     tap(Auth::user(), $logout(...))->delete();
 
     $this->redirect('/', navigate: true);
-};
-
-?>
+}
+@endphp
 
 <section class="space-y-6">
     <header>
