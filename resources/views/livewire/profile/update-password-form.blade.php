@@ -1,4 +1,4 @@
-<?php
+@php
 
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -35,9 +35,8 @@ $updatePassword = function () {
     $this->reset('current_password', 'password', 'password_confirmation');
 
     $this->dispatch('password-updated');
-};
-
-?>
+}
+@endphp
 
 <section>
     <header>

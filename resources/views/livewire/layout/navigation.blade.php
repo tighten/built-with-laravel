@@ -1,4 +1,4 @@
-<?php
+@php
 
 use App\Livewire\Actions\Logout;
 
@@ -6,9 +6,8 @@ $logout = function (Logout $logout) {
     $logout();
 
     $this->redirect('/', navigate: true);
-};
-
-?>
+}
+@endphp
 
 <nav x-data="{ open: false }" class="border-b border-gray-100 bg-white">
     <!-- Primary Navigation Menu -->
