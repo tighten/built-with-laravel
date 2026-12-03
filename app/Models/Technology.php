@@ -4,10 +4,12 @@ namespace App\Models;
 
 use Cviebrock\EloquentSluggable\Sluggable;
 use Illuminate\Database\Eloquent\Attributes\Guarded;
+use Illuminate\Database\Eloquent\Attributes\RouteKey;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
+#[RouteKey('slug')]
 #[Guarded(['id'])]
 class Technology extends Model
 {
@@ -25,11 +27,6 @@ class Technology extends Model
                 'source' => 'name',
             ],
         ];
-    }
-
-    public function getRouteKeyName(): string
-    {
-        return 'slug';
     }
 
     protected function casts(): array
