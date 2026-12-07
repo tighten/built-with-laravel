@@ -2,12 +2,14 @@
 
 namespace App\Filament\Resources\OrganizationResource\RelationManagers;
 
+use App\Enums\LaravelRuntime;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\CreateAction;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Schemas\Schema;
@@ -38,6 +40,12 @@ class SitesRelationManager extends RelationManager
                     ->required()
                     ->maxLength(255),
 
+                Select::make('laravel_runtime')
+                    ->label('Laravel runtime')
+                    ->options(
+                        collect(LaravelRuntime::cases())->mapWithKeys(fn ($case) => [$case->value => $case->label()])
+                    ),
+
                 FileUpload::make('image')
                     ->required()
                     ->directory('images/sites')
@@ -57,6 +65,9 @@ class SitesRelationManager extends RelationManager
             ->columns([
                 TextColumn::make('name'),
                 TextColumn::make('url'),
+                TextColumn::make('laravel_runtime')
+                    ->label('Runtime')
+                    ->formatStateUsing(fn (?LaravelRuntime $state) => $state?->label()),
                 ImageColumn::make('image')
                     ->visibility('public'),
             ])

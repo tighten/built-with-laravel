@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\LaravelRuntime;
 use App\Enums\SuggesterRelationship;
 use App\Enums\SuggestionStatus;
 use Illuminate\Database\Eloquent\Attributes\Guarded;
@@ -54,6 +55,7 @@ class SuggestedOrganization extends Model
             'technologies' => 'array',
             'press_links' => 'array',
             'suggester_relationship' => SuggesterRelationship::class,
+            'laravel_runtime' => LaravelRuntime::class,
             'ai_evaluation' => 'array',
             'approved_at' => 'datetime',
             'rejected_at' => 'datetime',

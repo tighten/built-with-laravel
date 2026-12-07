@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\LaravelRuntime;
 use Cviebrock\EloquentSluggable\Sluggable;
 use Illuminate\Database\Eloquent\Attributes\Guarded;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -37,6 +38,7 @@ class Site extends Model
         return [
             'id' => 'integer',
             'organization_id' => 'integer',
+            'laravel_runtime' => LaravelRuntime::class,
         ];
     }
 }

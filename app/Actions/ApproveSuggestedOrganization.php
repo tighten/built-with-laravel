@@ -33,6 +33,7 @@ class ApproveSuggestedOrganization
                     'name' => 'TODO Write this',
                     'image' => '/images/temp/screenshots/missing.png',
                     'url' => $url,
+                    'laravel_runtime' => $suggested->laravel_runtime,
                 ]);
             }
 

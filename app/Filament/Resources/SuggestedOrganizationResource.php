@@ -4,6 +4,7 @@ namespace App\Filament\Resources;
 
 use App\Actions\ApproveSuggestedOrganization;
 use App\Actions\RejectSuggestedOrganization;
+use App\Enums\LaravelRuntime;
 use App\Enums\SuggesterRelationship;
 use App\Enums\SuggestionStatus;
 use App\Filament\Resources\SuggestedOrganizationResource\Pages\CreateSuggestedOrganization;
@@ -74,6 +75,11 @@ class SuggestedOrganizationResource extends Resource
                     })->dehydrateStateUsing(function (?string $state) {
                         return array_values(array_filter(explode("\n", $state ?? '')));
                     }),
+                Select::make('laravel_runtime')
+                    ->label('Laravel runtime')
+                    ->options(
+                        collect(LaravelRuntime::cases())->mapWithKeys(fn ($case) => [$case->value => $case->label()])
+                    ),
                 Select::make('suggester_relationship')
                     ->options(
                         collect(SuggesterRelationship::cases())->mapWithKeys(fn ($case) => [$case->value => $case->label()])

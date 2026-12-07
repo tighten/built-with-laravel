@@ -1,6 +1,7 @@
 <?php
 
 use App\Actions\ApproveSuggestedOrganization;
+use App\Enums\LaravelRuntime;
 use App\Models\Organization;
 use App\Models\SuggestedOrganization;
 use App\Models\Technology;
@@ -31,4 +32,18 @@ it('approves a suggested organization', function () {
     expect($org->public_source)->toBe($imported->public_source);
     expect($org->private_source)->toBe($imported->private_source);
     expect($org->published_at)->toBeNull();
+});
+
+it('carries the suggested laravel runtime onto the created sites', function () {
+    User::factory()->create();
+    $org = SuggestedOrganization::factory()->create([
+        'sites' => ['https://siteone.com', 'https://sitetwo.com'],
+        'technologies' => [],
+        'laravel_runtime' => LaravelRuntime::Php,
+    ]);
+
+    (new ApproveSuggestedOrganization)($org);
+
+    expect(Organization::first()->sites->pluck('laravel_runtime')->all())
+        ->toBe([LaravelRuntime::Php, LaravelRuntime::Php]);
 });
