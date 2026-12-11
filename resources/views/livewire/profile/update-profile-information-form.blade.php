@@ -1,4 +1,4 @@
-<?php
+@php
 
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
@@ -50,9 +50,8 @@ $sendVerification = function () {
     $user->sendEmailVerificationNotification();
 
     Session::flash('status', 'verification-link-sent');
-};
-
-?>
+}
+@endphp
 
 <section>
     <header>
